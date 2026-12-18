@@ -5,20 +5,18 @@ public class Prime {
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
 
-        if (n <= 1) {
-            System.out.println("No");
-            sc.close();
-            return;
-        }
-
-        boolean isPrime = true; // native boolean
-        for (int i = 2; i <= n / i; i++) { // avoids overflow: i*i <= n
-            if (n % i == 0) {
-                isPrime = false;
-                break;
+        for (int i = 2; i <= n; i++) {
+            boolean flag = true;
+            for (int j = 2; j <= i / j; j++) {
+                if (i % j == 0) {
+                    flag = false;
+                    break;
+                }
+            }
+            if (flag) {
+                System.out.print(i + " ");
             }
         }
-        System.out.println(isPrime ? "Yes" : "No");
-        sc.close();
+        System.out.println();
     }
 }
